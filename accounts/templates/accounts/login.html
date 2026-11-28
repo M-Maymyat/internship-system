@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Login</title>
+</head>
+<body>
+
+    <h1>Smart Internship Management System</h1>
+
+    <h2>Student Login</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>
+            <label>Username:</label>
+            {{ form.username }}
+        </p>
+
+        <p>
+            <label>Password:</label>
+            {{ form.password }}
+        </p>
+
+        <button type="submit">Login</button>
+    </form>
+
+</body>
+</html>
