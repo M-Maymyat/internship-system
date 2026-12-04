@@ -139,3 +139,5 @@ MAILERS = {
 AUTH_USER_MODEL = 'accounts.CustomUser'
 
 LOGIN_URL = '/login/'
+
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

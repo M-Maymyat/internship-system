@@ -1,0 +1,33 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}My Profile | Internship Portal{% endblock %}
+
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Account settings</p>
+            <h1>My profile</h1>
+            <p class="section-copy">Your account and university information.</p>
+        </div>
+        <a class="button button-secondary" href="{% url 'dashboard' %}">← Back to dashboard</a>
+    </div>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">Personal information</p>
+                <h2>{{ user.username }}</h2>
+                <p class="section-copy">Your assigned role is shown below.</p>
+            </div>
+            <span class="role-pill">{{ role }}</span>
+        </div>
+        <dl class="info-grid">
+            <div class="info-item"><dt>Username</dt><dd>{{ user.username }}</dd></div>
+            <div class="info-item"><dt>Email</dt><dd>{{ user.email|default:"Not provided" }}</dd></div>
+            <div class="info-item"><dt>Student ID</dt><dd>{{ user.student_id|default:"Not provided" }}</dd></div>
+            <div class="info-item"><dt>Faculty</dt><dd>{{ user.faculty|default:"Not provided" }}</dd></div>
+            <div class="info-item"><dt>Assigned role</dt><dd>{{ role }}</dd></div>
+        </dl>
+        <a class="button button-primary" href="{% url 'dashboard' %}">Return to dashboard</a>
+    </section>
+{% endblock %}

@@ -1,14 +1,70 @@
+{% extends "accounts/base.html" %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Lecturer Dashboard</title>
-</head>
-<body>
-    <h1>Lecturer Dashboard</h1>
+{% block title %}Review Queue | Internship Portal{% endblock %}
 
-    <p>Welcome to the Lecturer area.</p>
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Applications</p>
+            <h1>Review queue</h1>
+            <p class="section-copy">Review student internship requests and update their status.</p>
+        </div>
+        <a class="button button-secondary" href="{% url 'dashboard' %}">← Back to dashboard</a>
+    </div>
 
-    <a href="{% url 'logout' %}">Logout</a>
-</body>
-</html>
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <h2>All requests</h2>
+                <p class="section-copy">Approve or reject pending applications.</p>
+            </div>
+            <span class="icon-tile" aria-hidden="true">RQ</span>
+        </div>
+        {% if internship_requests %}
+            <div class="table-wrap">
+                <table class="data-table">
+                    <caption class="visually-hidden">Internship requests available for review</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Student</th>
+                            <th scope="col">Opportunity</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Decision</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in internship_requests %}
+                            <tr>
+                                <td>
+                                    <strong>{{ item.student.username }}</strong>
+                                    <small>{{ item.student.faculty|default:"Faculty not provided" }}</small>
+                                </td>
+                                <td>
+                                    <strong>{{ item.company_name }}</strong>
+                                    <small>{{ item.position }}</small>
+                                </td>
+                                <td><span class="status-pill status-{{ item.status }}">{{ item.get_status_display }}</span></td>
+                                <td>
+                                    {% if item.status == "pending" %}
+                                        <form class="action-group" method="post" action="{% url 'request_review' item.pk %}">
+                                            {% csrf_token %}
+                                            <button class="button button-approve" type="submit" name="status" value="approved">Approve</button>
+                                            <button class="button button-reject" type="submit" name="status" value="rejected">Reject</button>
+                                        </form>
+                                    {% else %}
+                                        <span class="muted">Reviewed</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <strong>The queue is clear</strong>
+                There are no internship requests to review right now.
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

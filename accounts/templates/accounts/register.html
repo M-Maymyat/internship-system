@@ -1,0 +1,27 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Create account | Internship Portal{% endblock %}
+
+{% block content %}
+    <div class="auth-layout">
+        <section class="auth-aside">
+            <div>
+                <p class="eyebrow">Student registration</p>
+                <h1>Start your next chapter.</h1>
+                <p>Create your student account to submit internship opportunities and follow each application.</p>
+            </div>
+            <span class="auth-aside-note">Your student details help connect your requests to your faculty.</span>
+        </section>
+        <section class="auth-card">
+            <p class="eyebrow">Join the portal</p>
+            <h2>Create your account</h2>
+            <p class="section-copy">Enter your details to get started.</p>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="button button-primary" type="submit">Create account</button>
+            </form>
+            <p class="auth-footnote">Already registered? <a href="{% url 'login' %}">Sign in</a></p>
+        </section>
+    </div>
+{% endblock %}

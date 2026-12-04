@@ -1,14 +1,109 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Dashboard</title>
-</head>
-<body>
-    <h1>Welcome {{ user.username }}!</h1>
+{% extends "accounts/base.html" %}
 
-    <p>You are logged in.</p>
+{% block title %}Dashboard | Internship Portal{% endblock %}
 
-    <a href="{% url 'logout' %}">Logout</a>
-</body>
-</html>
+{% block content %}
+    <section class="welcome-panel">
+        <div class="welcome-copy">
+            <p class="eyebrow">Your internship workspace</p>
+            <h1>Welcome, {{ user.username }}</h1>
+            <p>Track applications, review opportunities, and keep your internship journey moving.</p>
+        </div>
+        <div class="welcome-meta">
+            <span>Signed in as</span>
+            <strong>
+                {% if is_admin %}Administrator{% elif is_lecturer %}Lecturer{% elif is_student %}Student{% else %}Member{% endif %}
+            </strong>
+        </div>
+    </section>
+
+    <div class="dashboard-grid">
+        {% if is_student %}
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">Student workspace</p>
+                        <h2>My internship requests</h2>
+                        <p class="section-copy">Follow the status of opportunities you have submitted.</p>
+                    </div>
+                    <span class="icon-tile" aria-hidden="true">01</span>
+                </div>
+                <a class="button button-primary" href="{% url 'request_create' %}">＋ New request</a>
+                {% if my_requests %}
+                    <ul class="request-list">
+                        {% for item in my_requests %}
+                            <li class="request-item">
+                                <div>
+                                    <strong>{{ item.company_name }}</strong>
+                                    <span>{{ item.position }}</span>
+                                </div>
+                                <span class="status-pill status-{{ item.status }}">{{ item.get_status_display }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="empty-state request-empty-state">
+                        <strong>Your first opportunity starts here</strong>
+                        No requests yet. Submit one when you are ready.
+                    </div>
+                {% endif %}
+            </section>
+        {% endif %}
+
+        {% if is_lecturer %}
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">Lecturer workspace</p>
+                        <h2>Review queue</h2>
+                        <p class="section-copy">Check student applications and record your decisions.</p>
+                    </div>
+                    <span class="icon-tile" aria-hidden="true">02</span>
+                </div>
+                <p class="muted">Open the queue to review pending internship requests.</p>
+                <a class="button button-primary" href="{% url 'lecturer_dashboard' %}">Open review queue</a>
+            </section>
+        {% endif %}
+
+        {% if is_admin %}
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">Administration</p>
+                        <h2>User controls</h2>
+                        <p class="section-copy">Manage requests and access the administration tools.</p>
+                    </div>
+                    <span class="icon-tile" aria-hidden="true">03</span>
+                </div>
+                <div class="inline-links">
+                    <a class="button button-primary" href="{% url 'lecturer_dashboard' %}">Manage requests</a>
+                    {% if user.is_staff %}
+                        <a class="button button-secondary" href="{% url 'admin:accounts_customuser_changelist' %}">Manage users</a>
+                        <a class="button button-secondary" href="{% url 'admin:accounts_internshiprequest_changelist' %}">All records</a>
+                    {% else %}
+                        <span class="muted">Staff access is required to manage user accounts.</span>
+                    {% endif %}
+                </div>
+            </section>
+        {% endif %}
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Your account</p>
+                    <h2>Profile overview</h2>
+                    <p class="section-copy">Keep your account details close at hand.</p>
+                </div>
+                <span class="icon-tile" aria-hidden="true">04</span>
+            </div>
+            <dl class="info-grid">
+                <div class="info-item"><dt>Email</dt><dd>{{ user.email|default:"Not provided" }}</dd></div>
+                <div class="info-item"><dt>Student ID</dt><dd>{{ user.student_id|default:"Not provided" }}</dd></div>
+                <div class="info-item"><dt>Faculty</dt><dd>{{ user.faculty|default:"Not provided" }}</dd></div>
+                <div class="info-item"><dt>Username</dt><dd>{{ user.username }}</dd></div>
+            </dl>
+            <a class="button button-secondary" href="{% url 'profile' %}">View full profile</a>
+        </section>
+    </div>
+{% endblock %}

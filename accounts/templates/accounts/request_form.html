@@ -1,0 +1,28 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}New request | Internship Portal{% endblock %}
+
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Student workspace</p>
+            <h1>Submit an internship request</h1>
+            <p class="section-copy">Tell your lecturer about the opportunity you would like reviewed.</p>
+        </div>
+        <a class="button button-secondary" href="{% url 'dashboard' %}">← Back to dashboard</a>
+    </div>
+
+    <section class="panel form-panel">
+        <p class="eyebrow">Opportunity details</p>
+        <h2>Where would you like to intern?</h2>
+        <p class="section-copy">Your request will be sent for review with a pending status.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="inline-links">
+                <button class="button button-primary" type="submit">Submit request</button>
+                <a class="button button-secondary" href="{% url 'dashboard' %}">Cancel</a>
+            </div>
+        </form>
+    </section>
+{% endblock %}
