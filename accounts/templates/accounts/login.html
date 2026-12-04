@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {% extends "accounts/base.html" %}
 
 {% block title %}Sign in | Internship Portal{% endblock %}
@@ -34,3 +35,35 @@
         </section>
     </div>
 {% endblock %}
+=======
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Login</title>
+</head>
+<body>
+
+    <h1>Smart Internship Management System</h1>
+
+    <h2>Student Login</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>
+            <label>Username:</label>
+            {{ form.username }}
+        </p>
+
+        <p>
+            <label>Password:</label>
+            {{ form.password }}
+        </p>
+
+        <button type="submit">Login</button>
+    </form>
+
+</body>
+</html>
+>>>>>>> bc9402e45a7dcafe88edafd1810052362360dbbe

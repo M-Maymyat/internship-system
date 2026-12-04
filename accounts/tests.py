@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.test import TestCase
@@ -161,3 +162,8 @@ class ChallengeWorkflowTests(TestCase):
         response = self.client.get(reverse("lecturer_dashboard"))
 
         self.assertEqual(response.status_code, 403)
+=======
+from django.test import TestCase
+
+# Create your tests here.
+>>>>>>> bc9402e45a7dcafe88edafd1810052362360dbbe

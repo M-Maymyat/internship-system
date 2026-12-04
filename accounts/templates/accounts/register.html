@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {% extends "accounts/base.html" %}
 
 {% block title %}Create account | Internship Portal{% endblock %}
@@ -25,3 +26,32 @@
         </section>
     </div>
 {% endblock %}
+=======
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+</head>
+<body>
+
+    <h1>Smart Internship Management System</h1>
+
+    <h2>Student Registration</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="{% url 'login' %}">Login here</a>
+    </p>
+
+</body>
+</html>
+>>>>>>> bc9402e45a7dcafe88edafd1810052362360dbbe

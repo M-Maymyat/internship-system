@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {% extends "accounts/base.html" %}
 
 {% block title %}My Profile | Internship Portal{% endblock %}
@@ -31,3 +32,41 @@
         <a class="button button-primary" href="{% url 'dashboard' %}">Return to dashboard</a>
     </section>
 {% endblock %}
+=======
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+</head>
+<body>
+
+    <h1>Smart Internship Management System</h1>
+
+    <h2>My Profile</h2>
+
+    <p><strong>Username:</strong> {{ user.username }}</p>
+
+    <p><strong>Email:</strong> {{ user.email }}</p>
+
+    <p><strong>Student ID:</strong>
+        {{ user.student_id|default:"Not provided" }}
+    </p>
+
+    <p><strong>Faculty:</strong>
+        {{ user.faculty|default:"Not provided" }}
+    </p>
+
+    <p><strong>Role:</strong> {{ role }}</p>
+
+    <hr>
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+    <br><br>
+
+    <a href="{% url 'logout' %}">Logout</a>
+
+</body>
+</html>
+>>>>>>> bc9402e45a7dcafe88edafd1810052362360dbbe
